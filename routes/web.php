@@ -13,7 +13,6 @@ Route::get('/books', function () {
     return redirect('/');
 });
 
-
 Route::get('/books/create', function () {
     return view('books.create');
 });
@@ -61,4 +60,24 @@ Route::get('/members', function () {
     $members = Member::all();
 
     return view('members.index', compact('members'));
+});
+
+// Tahap 3 UTS: Create data anggota
+Route::get('/members/create', function () {
+    return view('members.create');
+});
+
+Route::post('/members', function (\Illuminate\Http\Request $request) {
+    $validated = $request->validate([
+        'nama_anggota' => 'required|string|max:255',
+        'alamat' => 'required|string',
+        'nomor_telepon' => 'required|string|max:20',
+        'email' => 'required|email|max:255|unique:members,email',
+        'tanggal_daftar' => 'required|date',
+        'status_anggota' => 'required|in:Aktif,Tidak Aktif',
+    ]);
+
+    Member::create($validated);
+
+    return redirect('/members');
 });

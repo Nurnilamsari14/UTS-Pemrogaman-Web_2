@@ -10,7 +10,7 @@
 <tr>
 <td>{{ $loop->iteration }}</td><td>{{ $loan->member->nama_anggota }}</td><td>{{ $loan->book ? $loan->book->judul_buku : "Buku sudah tidak tersedia" }}</td>
 <td>{{ $loan->tanggal_pinjam }}</td><td>{{ $loan->tanggal_jatuh_tempo }}</td><td>{{ $loan->tanggal_kembali ?? "-" }}</td><td>{{ $loan->status_peminjaman }}</td><td>Rp {{ number_format($loan->denda, 0, ",", ".") }}</td>
-<td><a href="/loans/{{ $loan->id }}/edit" style="background:#f59e0b;color:white;padding:6px 9px;text-decoration:none;border-radius:4px">Edit</a>
+<td><a href="/loans/{{ $loan->id }}" style="background:#0f766e;color:white;padding:6px 9px;text-decoration:none;border-radius:4px;margin-right:4px">Detail</a><a href="/loans/{{ $loan->id }}/edit" style="background:#f59e0b;color:white;padding:6px 9px;text-decoration:none;border-radius:4px">Edit</a>
 <form action="/loans/{{ $loan->id }}" method="POST" style="display:inline-block;margin-left:5px">@csrf @method("DELETE")
 <button type="submit" onclick="return confirm('Hapus data peminjaman ini?')" style="background:#dc2626;color:white;padding:6px 9px;border:0;border-radius:4px">Hapus</button></form></td>
 </tr>

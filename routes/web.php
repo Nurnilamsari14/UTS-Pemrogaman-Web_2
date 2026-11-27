@@ -184,3 +184,10 @@ Route::delete('/loans/{loan}', function (Loan $loan) {
 
     return redirect('/loans')->with('success', 'Data peminjaman berhasil dihapus.');
 });
+
+// Tahap 11 UTS: Show detail peminjaman
+Route::get('/loans/{loan}', function (Loan $loan) {
+    $loan->load(['member', 'book']);
+
+    return view('loans.show', compact('loan'));
+});

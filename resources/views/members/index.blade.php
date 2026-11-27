@@ -14,6 +14,7 @@
 <tr>
 <td style="padding:10px;border:1px solid #ddd;text-align:center">{{ $loop->iteration }}</td><td style="padding:10px;border:1px solid #ddd">{{ $member->nama_anggota }}</td><td style="padding:10px;border:1px solid #ddd">{{ $member->alamat }}</td><td style="padding:10px;border:1px solid #ddd">{{ $member->nomor_telepon }}</td><td style="padding:10px;border:1px solid #ddd">{{ $member->email }}</td><td style="padding:10px;border:1px solid #ddd;text-align:center">{{ $member->tanggal_daftar }}</td><td style="padding:10px;border:1px solid #ddd;text-align:center">{{ $member->status_anggota }}</td>
 <td style="padding:10px;border:1px solid #ddd;text-align:center;white-space:nowrap">
+<a href="/members/{{ $member->id }}" style="display:inline-block;background:#0f766e;color:white;padding:6px 10px;text-decoration:none;border-radius:4px;margin-right:4px">Detail</a>
 <a href="/members/{{ $member->id }}/edit" style="display:inline-block;background:#f59e0b;color:white;padding:6px 10px;text-decoration:none;border-radius:4px">Edit</a>
 <form action="/members/{{ $member->id }}" method="POST" style="display:inline-block;margin-left:5px">@csrf @method('DELETE')
 <button type="submit" onclick="return confirm('Apakah kamu yakin ingin menghapus anggota ini?')" style="background:#dc2626;color:white;padding:6px 10px;border:0;border-radius:4px;cursor:pointer">Hapus</button></form>

@@ -113,3 +113,10 @@ Route::delete('/members/{member}', function (Member $member) {
 
     return redirect('/members')->with('success', 'Data anggota berhasil dihapus.');
 });
+
+// Tahap 6 UTS: Show detail anggota
+Route::get('/members/{member}', function (Member $member) {
+    $member->loadCount('loans');
+
+    return view('members.show', compact('member'));
+});

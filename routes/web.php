@@ -120,3 +120,10 @@ Route::get('/members/{member}', function (Member $member) {
 
     return view('members.show', compact('member'));
 });
+
+// Tahap 7 UTS: Read data peminjaman dengan relasi anggota
+Route::get('/loans', function () {
+    $loans = Loan::with(['member', 'book'])->get();
+
+    return view('loans.index', compact('loans'));
+});

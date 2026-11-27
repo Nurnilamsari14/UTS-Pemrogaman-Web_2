@@ -191,3 +191,8 @@ Route::get('/loans/{loan}', function (Loan $loan) {
 
     return view('loans.show', compact('loan'));
 });
+
+// Melengkapi persyaratan UTS: Show detail buku dari Tugas 1
+Route::get('/books/{book}', function (Book $book) {
+    return view('books.show', compact('book'));
+});

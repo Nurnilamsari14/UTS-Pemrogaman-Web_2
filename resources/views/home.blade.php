@@ -16,7 +16,7 @@
             </a>
         </div>
 
-        <table style="width: 100%; border-collapse: collapse; background: white;">
+        <table class="data-table" style="width: 100%; border-collapse: collapse; background: white;">
 
             <thead>
                 <tr style="background: #2563eb; color: white;">
@@ -59,7 +59,7 @@
 
                         <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
 
-                            <a href="/books/{{ $book->id }}/edit"
+                            <a href="/books/{{ $book->id }}" style="background:#0f766e;color:white;padding:6px 10px;text-decoration:none;border-radius:4px;display:inline-block;margin-right:4px">Detail</a><a href="/books/{{ $book->id }}/edit"
                                 style="background: #f59e0b; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; display: inline-block; margin-bottom: 10px;">
                                 Edit
                             </a>
@@ -81,12 +81,6 @@
                         </td>
                     </tr>
 
-                @empty
-                    <tr>
-                        <td colspan="7" style="padding: 15px; text-align: center;">
-                            Belum ada data buku.
-                        </td>
-                    </tr>
                 @endforelse
             </tbody>
 

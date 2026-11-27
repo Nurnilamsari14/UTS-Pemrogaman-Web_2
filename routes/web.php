@@ -177,3 +177,10 @@ Route::put('/loans/{loan}', function (\Illuminate\Http\Request $request, Loan $l
 
     return redirect('/loans');
 });
+
+// Tahap 10 UTS: Delete data peminjaman
+Route::delete('/loans/{loan}', function (Loan $loan) {
+    $loan->delete();
+
+    return redirect('/loans')->with('success', 'Data peminjaman berhasil dihapus.');
+});

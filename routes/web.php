@@ -81,3 +81,23 @@ Route::post('/members', function (\Illuminate\Http\Request $request) {
 
     return redirect('/members');
 });
+
+// Tahap 4 UTS: Edit data anggota
+Route::get('/members/{member}/edit', function (Member $member) {
+    return view('members.edit', compact('member'));
+});
+
+Route::put('/members/{member}', function (\Illuminate\Http\Request $request, Member $member) {
+    $validated = $request->validate([
+        'nama_anggota' => 'required|string|max:255',
+        'alamat' => 'required|string',
+        'nomor_telepon' => 'required|string|max:20',
+        'email' => 'required|email|max:255|unique:members,email,' . $member->id,
+        'tanggal_daftar' => 'required|date',
+        'status_anggota' => 'required|in:Aktif,Tidak Aktif',
+    ]);
+
+    $member->update($validated);
+
+    return redirect('/members');
+});

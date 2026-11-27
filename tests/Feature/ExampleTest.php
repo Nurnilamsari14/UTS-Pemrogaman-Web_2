@@ -1,7 +1,10 @@
 <?php
 
-test('the application returns a successful response', function () {
-    $response = $this->get('/');
+test('all three index pages load with DataTables', function () {
+    foreach (['/', '/members', '/loans'] as $url) {
+        $response = $this->get($url);
 
-    $response->assertStatus(200);
+        $response->assertOk();
+        $response->assertSee('data-table');
+    }
 });

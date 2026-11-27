@@ -1,46 +1,88 @@
 <x-layouts.app title="Tambah Peminjaman">
-<div style="background:white;padding:30px;border-radius:12px;margin-top:30px;max-width:800px">
-<h2 style="color:#1e40af">Tambah Data Peminjaman</h2>
-<p style="color:#64748b;margin-bottom:24px">Pilih anggota dan buku yang akan dipinjam.</p>
-@if ($errors->any())
-<div style="background:#fee2e2;color:#991b1b;padding:12px;border-radius:6px;margin-bottom:18px">
-<strong>Periksa kembali data berikut:</strong>
-<ul style="margin-left:20px">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
-</div>
-@endif
-<form action="/loans" method="POST">
-@csrf
-<label for="member_id">Anggota</label>
-<select id="member_id" name="member_id" required style="display:block;width:100%;padding:11px;margin-bottom:16px">
-<option value="">-- Pilih Anggota --</option>
-@foreach ($members as $member)
-<option value="{{ $member->id }}" {{ old('member_id') == $member->id ? 'selected' : '' }}>{{ $member->nama_anggota }}</option>
-@endforeach
-</select>
-<label for="book_id">Buku</label>
-<select id="book_id" name="book_id" required style="display:block;width:100%;padding:11px;margin-bottom:16px">
-<option value="">-- Pilih Buku --</option>
-@foreach ($books as $book)
-<option value="{{ $book->id }}" {{ old('book_id') == $book->id ? 'selected' : '' }}>{{ $book->judul_buku }} (Stok: {{ $book->stok }})</option>
-@endforeach
-</select>
-<label for="tanggal_pinjam">Tanggal Pinjam</label>
-<input type="date" id="tanggal_pinjam" name="tanggal_pinjam" value="{{ old('tanggal_pinjam', date('Y-m-d')) }}" required style="display:block;width:100%;padding:11px;margin-bottom:16px">
-<label for="tanggal_jatuh_tempo">Tanggal Jatuh Tempo</label>
-<input type="date" id="tanggal_jatuh_tempo" name="tanggal_jatuh_tempo" value="{{ old('tanggal_jatuh_tempo') }}" required style="display:block;width:100%;padding:11px;margin-bottom:16px">
-<label for="tanggal_kembali">Tanggal Kembali (boleh kosong)</label>
-<input type="date" id="tanggal_kembali" name="tanggal_kembali" value="{{ old('tanggal_kembali') }}" style="display:block;width:100%;padding:11px;margin-bottom:16px">
-<label for="status_peminjaman">Status Peminjaman</label>
-<select id="status_peminjaman" name="status_peminjaman" required style="display:block;width:100%;padding:11px;margin-bottom:16px">
-<option value="Dipinjam" {{ old('status_peminjaman', 'Dipinjam') == 'Dipinjam' ? 'selected' : '' }}>Dipinjam</option>
-<option value="Dikembalikan" {{ old('status_peminjaman') == 'Dikembalikan' ? 'selected' : '' }}>Dikembalikan</option>
-<option value="Terlambat" {{ old('status_peminjaman') == 'Terlambat' ? 'selected' : '' }}>Terlambat</option>
-</select>
-<label for="denda">Denda (Rp)</label>
-<input type="number" id="denda" name="denda" min="0" step="0.01" value="{{ old('denda', 0) }}" required style="display:block;width:100%;padding:11px;margin-bottom:16px">
-<label for="keterangan">Keterangan (opsional)</label>
-<textarea id="keterangan" name="keterangan" rows="3" style="display:block;width:100%;padding:11px;margin-bottom:22px">{{ old('keterangan') }}</textarea>
-<button type="submit" style="background:#16a34a;color:white;padding:11px 20px;border:0;border-radius:6px">Simpan Peminjaman</button>
-<a href="/loans" style="margin-left:8px;color:#475569">Kembali</a>
-</form></div>
+    <h2>Tambah Data Peminjaman</h2>
+
+    <form action="/loans" method="POST">
+        @csrf
+
+        <div class="mb-3">
+            <label for="member_id" class="form-label">Anggota</label>
+            <select class="form-select @error('member_id') is-invalid @enderror" id="member_id" name="member_id">
+                <option value="">-- Pilih Anggota --</option>
+                @foreach ($members as $member)
+                    <option value="{{ $member->id }}" {{ old('member_id') == $member->id ? 'selected' : '' }}>{{ $member->nama_anggota }}</option>
+                @endforeach
+            </select>
+            @error('member_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="book_id" class="form-label">Buku</label>
+            <select class="form-select @error('book_id') is-invalid @enderror" id="book_id" name="book_id">
+                <option value="">-- Pilih Buku --</option>
+                @foreach ($books as $book)
+                    <option value="{{ $book->id }}" {{ old('book_id') == $book->id ? 'selected' : '' }}>{{ $book->judul_buku }} (Stok: {{ $book->stok }})</option>
+                @endforeach
+            </select>
+            @error('book_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="tanggal_pinjam" class="form-label">Tanggal Pinjam</label>
+            <input type="date" class="form-control @error('tanggal_pinjam') is-invalid @enderror" id="tanggal_pinjam" name="tanggal_pinjam" value="{{ old('tanggal_pinjam', date('Y-m-d')) }}">
+            @error('tanggal_pinjam')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="tanggal_jatuh_tempo" class="form-label">Tanggal Jatuh Tempo</label>
+            <input type="date" class="form-control @error('tanggal_jatuh_tempo') is-invalid @enderror" id="tanggal_jatuh_tempo" name="tanggal_jatuh_tempo" value="{{ old('tanggal_jatuh_tempo') }}">
+            @error('tanggal_jatuh_tempo')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="tanggal_kembali" class="form-label">Tanggal Kembali (boleh kosong)</label>
+            <input type="date" class="form-control @error('tanggal_kembali') is-invalid @enderror" id="tanggal_kembali" name="tanggal_kembali" value="{{ old('tanggal_kembali') }}">
+            @error('tanggal_kembali')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="status_peminjaman" class="form-label">Status Peminjaman</label>
+            <select class="form-select @error('status_peminjaman') is-invalid @enderror" id="status_peminjaman" name="status_peminjaman">
+                <option value="Dipinjam" {{ old('status_peminjaman', 'Dipinjam') == 'Dipinjam' ? 'selected' : '' }}>Dipinjam</option>
+                <option value="Dikembalikan" {{ old('status_peminjaman') == 'Dikembalikan' ? 'selected' : '' }}>Dikembalikan</option>
+                <option value="Terlambat" {{ old('status_peminjaman') == 'Terlambat' ? 'selected' : '' }}>Terlambat</option>
+            </select>
+            @error('status_peminjaman')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="denda" class="form-label">Denda (Rp)</label>
+            <input type="number" class="form-control @error('denda') is-invalid @enderror" id="denda" name="denda" min="0" step="0.01" value="{{ old('denda', 0) }}">
+            @error('denda')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="keterangan" class="form-label">Keterangan (opsional)</label>
+            <textarea class="form-control @error('keterangan') is-invalid @enderror" id="keterangan" name="keterangan" rows="3">{{ old('keterangan') }}</textarea>
+            @error('keterangan')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <a class="btn btn-warning" href="/loans" role="button">Kembali</a>
+        <button type="submit" class="btn btn-primary">Simpan Peminjaman</button>
+    </form>
 </x-layouts.app>

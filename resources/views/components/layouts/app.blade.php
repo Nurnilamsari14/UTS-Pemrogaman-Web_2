@@ -1,67 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'Sistem Pendataan Buku Perpustakaan' }}</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
-        }
-
-        header {
-            background: #2563eb;
-            color: white;
-            padding: 20px;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        main {
-            padding-top: 35px;
-            padding-bottom: 35px;
-            min-height: 75vh;
-        }
-
-        footer {
-            background: #1e40af;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-
 <body>
-
-    <header>
+    <nav class="navbar navbar-expand-lg bg-danger navbar-dark">
         <div class="container">
-            <h2>Perpustakaan Digital</h2>
-            <p>Sistem Pendataan Buku Perpustakaan</p>
+            <a class="navbar-brand" href="/">UNITAMA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="/">Data Buku</a>
+                    <a class="nav-link" href="/members">Data Anggota</a>
+                    <a class="nav-link" href="/loans">Data Peminjaman</a>
+                </div>
+            </div>
         </div>
-    </header>
+    </nav>
 
-    <main class="container">
+    <div class="bg-primary py-5 text-center text-white">
+        <h1 class="fw-bold">{{ $title ?? 'Sistem Pendataan Buku Perpustakaan' }}</h1>
+    </div>
+
+    <div class="container my-5">
         {{ $slot }}
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Sistem Pendataan Buku Perpustakaan</p>
-    </footer>
-
+    </div>
 </body>
 </html>

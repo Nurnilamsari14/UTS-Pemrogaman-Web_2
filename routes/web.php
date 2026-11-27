@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Models\Book;
+use App\Models\Member;
 
 Route::get('/', function () {
     $books = Book::all();
@@ -11,6 +12,7 @@ Route::get('/', function () {
 Route::get('/books', function () {
     return redirect('/');
 });
+
 
 Route::get('/books/create', function () {
     return view('books.create');
@@ -27,7 +29,7 @@ Route::post('/books', function (\Illuminate\Http\Request $request) {
 
     Book::create($validated);
 
-    return redirect('/')->with('success', 'Buku berhasil ditambahkan');
+    return redirect('/');
 });
 
 Route::get('/books/{book}/edit', function (Book $book) {
@@ -45,11 +47,18 @@ Route::put('/books/{book}', function (\Illuminate\Http\Request $request, Book $b
 
     $book->update($validated);
 
-    return redirect('/')->with('success', 'Buku berhasil diubah');
+    return redirect('/');
 });
 
 Route::delete('/books/{book}', function (Book $book) {
     $book->delete();
 
-    return redirect('/')->with('success', 'Buku berhasil dihapus');
+    return redirect('/');
+});
+
+// Tahap 2 UTS: Read data anggota
+Route::get('/members', function () {
+    $members = Member::all();
+
+    return view('members.index', compact('members'));
 });

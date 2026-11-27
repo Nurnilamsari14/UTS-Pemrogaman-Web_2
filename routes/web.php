@@ -127,3 +127,28 @@ Route::get('/loans', function () {
 
     return view('loans.index', compact('loans'));
 });
+
+// Tahap 8 UTS: Create peminjaman terhubung dengan anggota
+Route::get('/loans/create', function () {
+    $members = Member::where('status_anggota', 'Aktif')->orderBy('nama_anggota')->get();
+    $books = Book::orderBy('judul_buku')->get();
+
+    return view('loans.create', compact('members', 'books'));
+});
+
+Route::post('/loans', function (\Illuminate\Http\Request $request) {
+    $validated = $request->validate([
+        'member_id' => 'required|exists:members,id',
+        'book_id' => 'required|exists:books,id',
+        'tanggal_pinjam' => 'required|date',
+        'tanggal_jatuh_tempo' => 'required|date|after_or_equal:tanggal_pinjam',
+        'tanggal_kembali' => 'nullable|date|after_or_equal:tanggal_pinjam',
+        'status_peminjaman' => 'required|in:Dipinjam,Dikembalikan,Terlambat',
+        'denda' => 'required|numeric|min:0',
+        'keterangan' => 'nullable|string',
+    ]);
+
+    Loan::create($validated);
+
+    return redirect('/loans');
+});

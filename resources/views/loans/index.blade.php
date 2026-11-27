@@ -1,6 +1,6 @@
 <x-layouts.app title="Daftar Peminjaman Buku">
 <div style="background:white;padding:30px;border-radius:12px;margin-top:30px">
-<div style="margin-bottom:20px"><h2 style="color:#1e40af;margin-bottom:8px">Daftar Peminjaman Buku</h2><p style="color:#64748b">Data peminjaman beserta anggota dan buku yang terkait.</p></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap"><h2 style="color:#1e40af;margin-bottom:8px">Daftar Peminjaman Buku</h2><p style="color:#64748b">Data peminjaman beserta anggota dan buku yang terkait.</p></div><a href="/loans/create" style="background:#16a34a;color:white;padding:10px 18px;text-decoration:none;border-radius:6px">+ Tambah Peminjaman</a></div>
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
 <thead><tr style="background:#2563eb;color:white">
 <th style="padding:12px;border:1px solid #ddd">No</th><th style="padding:12px;border:1px solid #ddd">Nama Anggota</th><th style="padding:12px;border:1px solid #ddd">Judul Buku</th><th style="padding:12px;border:1px solid #ddd">Tanggal Pinjam</th><th style="padding:12px;border:1px solid #ddd">Jatuh Tempo</th><th style="padding:12px;border:1px solid #ddd">Tanggal Kembali</th><th style="padding:12px;border:1px solid #ddd">Status</th><th style="padding:12px;border:1px solid #ddd">Denda</th>

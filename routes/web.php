@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\Book;
 use App\Models\Member;
+use App\Models\Loan;
 
 Route::get('/', function () {
     $books = Book::all();
@@ -100,4 +101,15 @@ Route::put('/members/{member}', function (\Illuminate\Http\Request $request, Mem
     $member->update($validated);
 
     return redirect('/members');
+});
+
+// Tahap 5 UTS: Delete data anggota
+Route::delete('/members/{member}', function (Member $member) {
+    if ($member->loans()->exists()) {
+        return redirect('/members')->with('error', 'Anggota tidak dapat dihapus karena masih memiliki riwayat peminjaman.');
+    }
+
+    $member->delete();
+
+    return redirect('/members')->with('success', 'Data anggota berhasil dihapus.');
 });

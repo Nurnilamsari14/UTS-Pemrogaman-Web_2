@@ -152,3 +152,28 @@ Route::post('/loans', function (\Illuminate\Http\Request $request) {
 
     return redirect('/loans');
 });
+
+// Tahap 9 UTS: Edit peminjaman dengan pilihan anggota
+Route::get('/loans/{loan}/edit', function (Loan $loan) {
+    $members = Member::orderBy('nama_anggota')->get();
+    $books = Book::orderBy('judul_buku')->get();
+
+    return view('loans.edit', compact('loan', 'members', 'books'));
+});
+
+Route::put('/loans/{loan}', function (\Illuminate\Http\Request $request, Loan $loan) {
+    $validated = $request->validate([
+        'member_id' => 'required|exists:members,id',
+        'book_id' => 'required|exists:books,id',
+        'tanggal_pinjam' => 'required|date',
+        'tanggal_jatuh_tempo' => 'required|date|after_or_equal:tanggal_pinjam',
+        'tanggal_kembali' => 'nullable|date|after_or_equal:tanggal_pinjam',
+        'status_peminjaman' => 'required|in:Dipinjam,Dikembalikan,Terlambat',
+        'denda' => 'required|numeric|min:0',
+        'keterangan' => 'nullable|string',
+    ]);
+
+    $loan->update($validated);
+
+    return redirect('/loans');
+});
